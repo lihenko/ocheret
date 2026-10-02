@@ -1,235 +1,98 @@
-"use client";
-
-import { useState } from "react";
-import { cities } from "../data/locations";
-
-/* ===== Маска телефону ===== */
-function phoneMask(value) {
-  const digits = value.replace(/\D/g, "");
-
-  if (!digits.startsWith("380")) {
-    return "+380 ";
-  }
-
-  let result = "+380 ";
-  const numbers = digits.slice(3, 12); // 9 цифр після 380
-
-  if (numbers.length > 0) result += numbers.slice(0, 2);
-  if (numbers.length > 2) result += " " + numbers.slice(2, 5);
-  if (numbers.length > 5) result += " " + numbers.slice(5, 7);
-  if (numbers.length > 7) result += " " + numbers.slice(7, 9);
-
-  return result;
-}
-
-
-
-/* ===== Стандартні напрями ===== */
-const defaultServices = [
-  "Електрик",
-  "Сантехнік",
-  "Хендімен",
-  "Майстер з ремонту",
-  "Майстер з кондиціонерів",
-  "Майстер з побутової техніки",
-  "Майстер зі збирання меблів",
-  "Експерт з прибирання"
-];
+const BOT = "https://t.me/ocheretmasterbot";
 
 export default function MastersPage() {
-  const [loading, setLoading] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
-  const [selectedServices, setSelectedServices] = useState([]);
-  const [otherService, setOtherService] = useState("");
-
-  const [city, setCity] = useState("");
-  const [districts, setDistricts] = useState([]);
-
-  const handleCityChange = (value) => {
-    setCity(value);
-    const selected = cities.find(c => c.name === value);
-    setDistricts(selected ? selected.districts : []);
-  };
-
-  /* ===== Обробка чекбоксів ===== */
-  const handleServiceChange = (e) => {
-    const value = e.target.value;
-    if (e.target.checked) {
-      setSelectedServices([...selectedServices, value]);
-    } else {
-      setSelectedServices(selectedServices.filter(s => s !== value));
-    }
-  };
-
-  async function handleSubmit(e) {
-  e.preventDefault();
-  setLoading(true);
-
-  const form = e.currentTarget;
-
-  // Оновлюємо hidden input прямо перед FormData
-  const hiddenInput = form.querySelector('input[name="services"]');
-  hiddenInput.value = selectedServices.concat(otherService ? [otherService.trim()] : []).join(", ");
-
-  const formData = new FormData(form);
-
-  const res = await fetch("/api/masters", {
-    method: "POST",
-    body: formData
-  });
-
-  setLoading(false);
-
-  if (res.ok) {
-    form.reset();
-    setSelectedServices([]);
-    setOtherService("");
-    setSubmitted(true);
-  } else {
-    alert("Помилка відправки. Спробуйте ще раз.");
-  }
-}
-
-
   return (
     <section className="max-w-2xl mx-auto px-4 py-12">
+      <h1 className="text-3xl font-bold text-center mb-2">
+        Співпраця з майстрами
+      </h1>
 
-      {submitted ? (
-        <div className="text-center py-20">
-          <div className="text-6xl mb-4">🤝</div>
-          <h2 className="text-2xl font-bold mb-2">
-            Заявку прийнято
-          </h2>
-          <p className="text-gray-500">
-            Ми звʼяжемось з вами для співпраці найближчим часом
+      <p className="text-center text-gray-500 mb-8">
+        Реєстрація займає хвилину і відбувається в Telegram-боті. Після
+        підтвердження ви зможете брати замовлення в групі свого міста.
+      </p>
+
+      <div className="flex justify-center mb-12">
+        <a href={BOT} target="_blank" rel="noopener noreferrer" className="btn inline-flex items-center justify-center rounded-lg   bg-brand px-6 py-3 text-lg font-semibold   text-white transition hover:bg-green-700   focus:outline-none focus:ring-2 focus:ring-green-500 hover:text-white">
+          Зареєструватися в боті
+        </a>
+      </div>
+
+      <div className="space-y-10">
+        {/* Принцип роботи */}
+        <div className="space-y-4">
+          <h2 className="text-2xl font-bold">Як це працює</h2>
+          <ol className="list-decimal pl-5 space-y-2 text-gray-500">
+            <li>Клієнт залишає заявку на сайті.</li>
+            <li>
+              Бот публікує анонс заявки в групі вашого міста (Кам'янське або
+              Дніпро) без контактів клієнта.
+            </li>
+            <li>
+              Ви натискаєте кнопку «Взяти», і бот надсилає вам у приватні
+              повідомлення повні дані заявки, включно з телефоном клієнта.
+            </li>
+            <li>
+              Ви виконуєте роботу, а після завершення закриваєте заявку в боті
+              й додаєте фото виконаної роботи.
+            </li>
+          </ol>
+        </div>
+
+        {/* Порядок реєстрації */}
+        <div className="space-y-4">
+          <h2 className="text-2xl font-bold">Порядок реєстрації</h2>
+          <ol className="list-decimal pl-5 space-y-2 text-gray-500">
+            <li>Натисніть кнопку «Зареєструватися в боті» та відкрийте бота в Telegram.</li>
+            <li>Натисніть Start і дайте відповіді на запитання бота.</li>
+            <li>Дочекайтесь підтвердження реєстрації.</li>
+            <li>Після підтвердження ви зможете брати заявки в групі свого міста.</li>
+          </ol>
+          <p className="text-sm text-gray-400">
+            Бот може писати вам у приватні повідомлення лише після того, як ви
+            самі натиснули Start, тому реєстрація потрібна до того, як ви
+            почнете брати заявки.
           </p>
         </div>
-      ) : (
-        <>
-          <h1 className="text-3xl font-bold text-center mb-2">
-            Співпраця з майстрами
-          </h1>
 
-          <p className="text-center text-gray-500 mb-8">
-            Залиште заявку — і ми запропонуємо вам співпрацю
+        {/* Правила */}
+        <div className="space-y-4">
+          <h2 className="text-2xl font-bold">Правила співпраці</h2>
+          <ul className="list-disc pl-5 space-y-2 text-gray-500">
+            <li>
+              <span className="font-semibold">Ліміт заявок.</span> Одночасно
+              можна мати не більше 5 незакритих заявок. Щоб взяти нову, закрийте
+              одну з поточних.
+            </li>
+            <li>
+              <span className="font-semibold">Відмова.</span> Якщо ви не можете
+              виконати заявку, яку взяли, відмовтесь від неї в боті й вкажіть
+              причину.
+            </li>
+            <li>
+              <span className="font-semibold">Завершення.</span> Заявку
+              закривають у боті після виконання роботи, з фото результату.
+            </li>
+            <li>
+              <span className="font-semibold">Рейтинг.</span> Кожен майстер має
+              рейтинг, який залежить від виконаних заявок.
+            </li>
+          </ul>
+        </div>
+
+        {/* Міста */}
+        <div className="space-y-4">
+          <h2 className="text-2xl font-bold">Де ми працюємо</h2>
+          <p className="text-gray-500">
+            Зараз заявки надходять із Кам'янського та Дніпра. Для кожного міста
+            є окрема група.
           </p>
+        </div>
+      </div>
 
-          <form onSubmit={handleSubmit} className="space-y-4">
-
-            {/* Імʼя */}
-            <input
-              type="text"
-              name="name"
-              required
-              placeholder="Ваше імʼя"
-              className="input input-bordered w-full"
-            />
-
-            {/* Телефон */}
-            <input
-              type="tel"
-              name="phone"
-              required
-              defaultValue="+380 "
-              placeholder="+380 00 000 00 00"
-              onInput={(e) => {
-                e.target.value = phoneMask(e.target.value);
-              }}
-              className="input input-bordered w-full"
-            />
-
-            {/* Місто */}
-            <select
-              name="city"
-              required
-              className="select select-bordered w-full"
-              onChange={(e) => handleCityChange(e.target.value)}
-            >
-              <option value="">Оберіть місто</option>
-              {cities.map(city => (
-                <option key={city.name} value={city.name}>
-                  {city.name}
-                </option>
-              ))}
-            </select>
-
-            {/* Район */}
-            <select
-              name="district"
-              required
-              disabled={!districts.length}
-              className="select select-bordered w-full"
-            >
-              <option value="">Оберіть район</option>
-              {districts.map(d => (
-                <option key={d} value={d}>{d}</option>
-              ))}
-            </select>
-
-            {/* Ваші напрями (чекбокси) */}
-            <div className="space-y-2">
-              <label className="font-semibold">Ваші напрями:</label>
-              {defaultServices.map(s => (
-                <div key={s} className="flex items-center gap-2">
-                  <input
-                    type="checkbox"
-                    value={s}
-                    onChange={handleServiceChange}
-                    checked={selectedServices.includes(s)}
-                  />
-                  <span>{s}</span>
-                </div>
-              ))}
-
-              {/* Інший напрям */}
-              <div className="mt-2">
-                <input
-                  type="text"
-                  placeholder="Інший напрям"
-                  value={otherService}
-                  onChange={(e) => setOtherService(e.target.value)}
-                  className="input input-bordered w-full"
-                />
-              </div>
-
-              {/* Невидимий input для FormData */}
-              <input
-                type="hidden"
-                name="services"
-                value={selectedServices.concat(otherService ? [otherService] : []).join(", ")}
-              />
-            </div>
-
-            {/* Досвід */}
-            <select
-              name="experience"
-              required
-              className="select select-bordered w-full"
-            >
-              <option value="">Досвід роботи</option>
-              <option value="1-2 роки">1–2 роки</option>
-              <option value="3-5 років">3–5 років</option>
-              <option value="5+ років">5+ років</option>
-            </select>
-
-            {/* Про себе */}
-            <textarea
-              name="description"
-              required
-              placeholder="Коротко про себе, досвід, міста роботи"
-              className="textarea textarea-bordered w-full"
-            />
-
-            <button
-              disabled={loading}
-              className="btn inline-flex items-center justify-center rounded-lg bg-brand px-6 py-3 text-lg font-semibold text-white transition hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 text-white"
-            >
-              {loading ? "Надсилання..." : "Надіслати заявку"}
-            </button>
-
-          </form>
-        </>
-      )}
+      <p className="text-sm text-gray-400 mt-10 text-center">
+        Для роботи потрібен Telegram.
+      </p>
     </section>
   );
 }

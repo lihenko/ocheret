@@ -1,5 +1,6 @@
 import nodemailer from "nodemailer";
 import { NextResponse } from "next/server";
+import { publishOrder } from "../../data/dispatch";
 
 export const runtime = "nodejs";
 
@@ -37,7 +38,6 @@ export async function POST(req) {
       to: process.env.ORDER_EMAIL,
       subject: `Нова заявка — ${service} (${city})`,
 
-      // ✅ TEXT fallback (БЕЗ HTML)
       text: `
       Місто: ${city}
       Район: ${district}
@@ -49,7 +49,6 @@ export async function POST(req) {
       ${description}
       `,
 
-      // ✅ HTML (КЛІКАБЕЛЬНИЙ ТЕЛЕФОН)
       html: `
         <h2>Нова заявка з сайту</h2>
         <p><b>Місто:</b> ${city}</p>
@@ -61,7 +60,7 @@ export async function POST(req) {
       `,
     });
 
-    /* ================= TELEGRAM ================= */
+    /* ================= TELEGRAM: СПОВІЩЕННЯ АДМІНУ (як було) ================= */
 
     const telegramText = `
 📩 <b>Нова заявка з сайту</b>
@@ -88,6 +87,25 @@ ${description}
         }),
       }
     );
+
+    /* ================= TELEGRAM: ДИСПЕТЧЕР ДЛЯ МАЙСТРІВ (нове) ================= */
+    // Публікуємо заявку в групу майстрів відповідного міста з кнопкою "Взяти в роботу".
+    // Той самий бот (TELEGRAM_BOT_TOKEN), що й вище — просто інша дія: sendMessage
+    // у групу майстрів замість особистого чату адміна.
+    // Обгорнуто окремим try/catch: якщо диспетчер впаде — лід все одно не втрачений,
+    // бо email і сповіщення адміну вже пішли вище.
+    try {
+      await publishOrder({
+        city,
+        district,
+        name,
+        phone: cleanPhone,
+        service,
+        description,
+      });
+    } catch (dispatchError) {
+      console.error("DISPATCH BOT ERROR:", dispatchError);
+    }
 
     return NextResponse.json({ success: true });
 

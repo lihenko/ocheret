@@ -1,0 +1,118 @@
+datasource db {
+  provider          = "mysql"
+  url               = env("DATABASE_URL")
+  shadowDatabaseUrl = env("SHADOW_DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+  binaryTargets = ["native", "rhel-openssl-1.1.x"]
+}
+
+enum OrderType {
+  ELECTRICIAN        // Електрик
+  PLUMBER            // Сантехнік
+  HANDYMAN           // Хендімен
+  RENOVATION         // Майстер з ремонту
+  WINDOWS            // Встановлення вікон
+  FURNITURE_ASSEMBLY // Майстер зі збірки меблів
+  CLEANING           // Експерт з прибирання
+}
+
+enum Region {
+  KAMYANSKE
+  DNIPRO
+}
+
+enum OrderStatus {
+  NEW
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+}
+
+enum PhotoType {
+  BEFORE
+  AFTER
+}
+
+model Master {
+  id             Int      @id @default(autoincrement())
+  telegramId     BigInt   @unique
+  region         Region
+  username       String?
+  fullName       String?
+  phone          String?
+  isActive       Boolean   @default(true)
+  subscriptionExpiresAt DateTime? // null = підписки ще немає/не активована; місце під майбутню абонплату
+  completedCount Int       @default(0)
+  declinedCount  Int      @default(0)
+  rating         Float    @default(0) // 0..5
+  createdAt      DateTime @default(now())
+
+  orders   Order[]
+  declines OrderDecline[]
+
+  // Той самий telegramId тепер унікальний глобально — один бот на обидва міста,
+  // регіон визначається при реєстрації через /start kamyanske або /start dnipro.
+  @@index([isActive])
+}
+
+model Order {
+  id                Int         @id @default(autoincrement())
+  region            Region
+  city              String
+  district          String?
+  clientName        String
+  orderType         OrderType
+  rawService        String?     // оригінальне значення поля "service" з форми, для дебагу мапінгу
+  description       String      @db.Text
+  phone             String
+  status            OrderStatus @default(NEW)
+  declineCount      Int         @default(0)
+
+  // Telegram message reference in the group channel with the broadcast
+  groupChatId       BigInt?
+  groupMessageId    Int?
+
+  masterId          Int?
+  master            Master?     @relation(fields: [masterId], references: [id])
+
+  photos            OrderPhoto[]
+  declines          OrderDecline[]
+
+  createdAt         DateTime    @default(now())
+  takenAt           DateTime?
+  completedAt        DateTime?
+
+  @@index([status])
+  @@index([masterId])
+  @@index([region])
+}
+
+model OrderPhoto {
+  id        Int       @id @default(autoincrement())
+  orderId   Int
+  order     Order     @relation(fields: [orderId], references: [id])
+  fileId    String    @db.VarChar(255)
+  type      PhotoType
+  createdAt DateTime  @default(now())
+}
+
+model OrderDecline {
+  id        Int      @id @default(autoincrement())
+  orderId   Int
+  order     Order    @relation(fields: [orderId], references: [id])
+  masterId  Int
+  master    Master   @relation(fields: [masterId], references: [id])
+  reason    String   @db.Text
+  createdAt DateTime @default(now())
+}
+
+// Persistent session storage for grammY (conversations plugin) —
+// needed because Next.js API routes are stateless between requests.
+model BotSession {
+  key       String   @id @db.VarChar(191)
+  value     String   @db.Text
+  updatedAt DateTime @updatedAt
+}
