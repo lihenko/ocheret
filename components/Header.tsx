@@ -13,6 +13,7 @@ import {
   XMarkIcon,
 } from "@heroicons/react/24/outline";
 import { header, localize, type Lang } from "@/lib/i18n";
+import Image from "next/image";
 
 const PHONE = "+380981535726";
 const PHONE_LABEL = "+38 098 153 57 26";
@@ -62,8 +63,8 @@ export default function Header({ lang }: { lang: Lang }) {
           hrefLang={l}
           onClick={close}
           aria-current={l === lang ? "true" : undefined}
-          className={`rounded-full px-3 py-1 ${focus} ${
-            l === lang ? "bg-paper font-bold text-reed" : ""
+          className={`rounded-full px-3 py-1 transition-colors ${focus} ${
+            l === lang ? "bg-paper font-bold text-reed" : "hover:bg-white/10"
           }`}
         >
           {l === "uk" ? "Укр" : "Рус"}
@@ -83,11 +84,7 @@ export default function Header({ lang }: { lang: Lang }) {
           onClick={close}
           className={`mr-auto flex items-center gap-2 ${focus}`}
         >
-          <svg viewBox="0 0 24 32" className="h-9 w-7" aria-hidden="true">
-            <path d="M12 2v29" className="stroke-straw" strokeWidth="2" strokeLinecap="round" />
-            <rect x="8" y="6" width="8" height="15" rx="4" className="fill-cattail" />
-            <path d="M12 31C11 23 7 19 2 17" fill="none" className="stroke-straw" strokeWidth="2" strokeLinecap="round" />
-          </svg>
+          <Image src={"/ocheret_logo_white.webp"} alt="Очерет" width={75} height={75}/>
           <span className="leading-tight">
             <span className="block text-xl font-extrabold">Очерет</span>
             <span className="block text-xs opacity-80">{t.logo}</span>
@@ -100,7 +97,7 @@ export default function Header({ lang }: { lang: Lang }) {
         <a
           href={`tel:${PHONE}`}
           aria-label={PHONE_LABEL}
-          className={`flex h-11 min-w-11 items-center justify-center gap-2 rounded-full font-bold whitespace-nowrap ${focus}`}
+          className={`flex h-11 min-w-11 items-center justify-center gap-2 rounded-full font-bold whitespace-nowrap transition-colors hover:text-straw ${focus}`}
         >
           <PhoneIcon className="size-6 text-straw" aria-hidden="true" />
           <span className="hidden xl:inline">{PHONE_LABEL}</span>
@@ -108,7 +105,7 @@ export default function Header({ lang }: { lang: Lang }) {
 
         <Link
           href={orderHref}
-          className={`hidden items-center gap-2 rounded-full bg-straw px-5 py-3 text-sm font-bold whitespace-nowrap text-reed xl:flex ${focus}`}
+          className={`hidden items-center gap-2 rounded-full bg-straw px-5 py-3 text-sm font-bold whitespace-nowrap transition-colors hover:bg-[#f7d27a] text-reed xl:flex ${focus}`}
         >
           <PencilSquareIcon className="size-5" aria-hidden="true" />
           {t.order}

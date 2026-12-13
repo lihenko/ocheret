@@ -4,7 +4,7 @@ import { header, localize, type Lang } from "@/lib/i18n";
 
 const text = {
   uk: {
-    about: "Дрібний ремонт і допомога по дому. Мене звати Влад, живу в Кам’янському.",
+    about: "Дрібний ремонт і допомога по дому.\nМене звати Влад, живу в Кам’янському.",
     services: "Послуги",
     contacts: "Контакти",
     area: "Кам’янське: Лівий берег і Курилівка",
@@ -12,7 +12,7 @@ const text = {
     terms: "Умови",
   },
   ru: {
-    about: "Мелкий ремонт и помощь по дому. Меня зовут Влад, живу в Каменском.",
+    about: "Мелкий ремонт и помощь по дому. \nМеня зовут Влад, живу в Каменском.",
     services: "Услуги",
     contacts: "Контакты",
     area: "Каменское: Левый берег и Куриловка",
@@ -37,7 +37,7 @@ export default function Footer({ lang }: { lang: Lang }) {
       <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:grid-cols-3 lg:px-8">
         <div>
           <p className="text-xl font-extrabold">Очерет</p>
-          <p className="mt-2 max-w-xs text-sm opacity-80">{t.about}</p>
+          <p className="mt-2 max-w-xs whitespace-pre-line text-sm opacity-80">{t.about}</p>
         </div>
 
         <nav aria-label={t.services}>
@@ -53,7 +53,7 @@ export default function Footer({ lang }: { lang: Lang }) {
 
         <div>
           <h2 className="mb-2 font-bold text-straw">{t.contacts}</h2>
-          <a href="tel:+380981535726" className="flex items-center gap-2 py-1.5 font-bold">
+          <a href="tel:+380981535726" className="flex items-center gap-2 py-1.5 font-bold transition-colors hover:text-straw">
             <PhoneIcon className="size-5" aria-hidden="true" />
             +38 098 153 57 26
           </a>
@@ -74,8 +74,8 @@ export default function Footer({ lang }: { lang: Lang }) {
       <div className="border-t border-white/15">
         <div className="mx-auto flex max-w-7xl flex-wrap gap-x-6 gap-y-1 px-4 py-4 text-sm opacity-80 lg:px-8">
           <Copyright />
-          <Link href="/privacy-policy" className="hover:underline">{t.privacy}</Link>
-          <Link href="/terms" className="hover:underline">{t.terms}</Link>
+          <Link href={localize("/privacy-policy", lang)} className="hover:underline">{t.privacy}</Link>
+          <Link href={localize("/terms", lang)} className="hover:underline">{t.terms}</Link>
         </div>
       </div>
     </footer>
