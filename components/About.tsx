@@ -29,7 +29,7 @@ export default function About({ lang }: { lang: Lang }) {
           width={800}
           height={1067}
           sizes="(min-width: 768px) 40vw, 100vw"
-          className="mx-auto aspect-[800/1067] w-full max-w-sm rounded-3xl object-cover"
+          className="mx-auto aspect-800/1067 w-full max-w-sm rounded-3xl object-cover"
         />
         <div>
           <h2 className="text-3xl font-extrabold">{t.title}</h2>
