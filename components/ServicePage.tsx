@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { PencilSquareIcon, PhoneIcon, CheckIcon } from "@heroicons/react/24/outline";
-import OrderForm from "@/components/OrderForm";
 import Steps from "@/components/Steps";
 import Faq from "@/components/Faq";
 import { header, localize, type Lang } from "@/lib/i18n";

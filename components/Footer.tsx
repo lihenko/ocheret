@@ -25,7 +25,7 @@ const link = "inline-block py-1.5 hover:underline";
 
 async function Copyright() {
   "use cache";
-  return <p className="mr-auto">© {new Date().getFullYear()} Очерет</p>;
+  return <p className="text-center lg:text-left">© {new Date().getFullYear()} Очерет</p>;
 }
 
 export default function Footer({ lang }: { lang: Lang }) {
@@ -72,10 +72,15 @@ export default function Footer({ lang }: { lang: Lang }) {
       </div>
 
       <div className="border-t border-white/15">
-        <div className="mx-auto flex max-w-7xl flex-wrap gap-x-6 gap-y-1 px-4 py-4 text-sm opacity-80 lg:px-8">
-          <Copyright />
-          <Link href={localize("/privacy-policy", lang)} className="hover:underline">{t.privacy}</Link>
-          <Link href={localize("/terms", lang)} className="hover:underline">{t.terms}</Link>
+        <div className="mx-auto flex max-w-7xl flex-wrap gap-y-1 px-4 py-4 text-sm opacity-80 lg:px-8">
+          
+          <div className="w-full lg:w-1/2 lg:order-2 flex justify-center lg:justify-end gap-3">
+            <Link href={localize("/privacy-policy", lang)} className="hover:underline">{t.privacy}</Link>
+            <Link href={localize("/terms", lang)} className="hover:underline">{t.terms}</Link>
+          </div>
+          <div className="lg:order-1 flex w-full justify-center lg:w-1/2 lg:justify-start">
+            <Copyright />
+          </div>
         </div>
       </div>
     </footer>

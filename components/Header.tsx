@@ -76,7 +76,7 @@ export default function Header({ lang }: { lang: Lang }) {
   return (
     <header
       onKeyDown={(e) => e.key === "Escape" && close()}
-      className="sticky top-0 z-50 bg-reed text-paper"
+      className="sticky top-0 z-50 bg-reed text-paper py-2"
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 lg:h-20 lg:px-8">
         <Link
