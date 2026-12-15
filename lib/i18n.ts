@@ -3,23 +3,59 @@ export type Lang = "uk" | "ru";
 export const localize = (path: string, lang: Lang) =>
   lang === "uk" ? path : path === "/" ? "/ru" : `/ru${path}`;
 
+type Item = { href: string; label: string };
+type Group = { title: string; items: Item[] };
+
+const groups: Record<Lang, Group[]> = {
+  uk: [
+    {
+      title: "Дрібний ремонт",
+      items: [
+        { href: "/kamianske/electryk", label: "Електрик" },
+        { href: "/kamianske/santehnik", label: "Сантехнік" },
+        { href: "/kamianske/zbirka-mebliv", label: "Збірка меблів" },
+      ],
+    },
+    {
+      title: "Оздоблення",
+      items: [
+        { href: "/kamianske/ukladka-laminatu", label: "Укладка ламінату" },
+        { href: "/kamianske/obshyvka-balkonu", label: "Обшивка балкону" },
+      ],
+    },
+  ],
+  ru: [
+    {
+      title: "Мелкий ремонт",
+      items: [
+        { href: "/kamianske/electryk", label: "Электрик" },
+        { href: "/kamianske/santehnik", label: "Сантехник" },
+        { href: "/kamianske/zbirka-mebliv", label: "Сборка мебели" },
+      ],
+    },
+    {
+      title: "Отделка",
+      items: [
+        { href: "/kamianske/ukladka-laminatu", label: "Укладка ламината" },
+        { href: "/kamianske/obshyvka-balkonu", label: "Обшивка балкона" },
+      ],
+    },
+  ],
+};
+
 export const header = {
   uk: {
-    logo: "Чоловік на годину",
+    logo: "Майстер на годину",
     order: "Залишити заявку",
-    nav: [
-      { href: "/kamianske/electryk", label: "Електрик" },
-      { href: "/kamianske/santehnik", label: "Сантехнік" },
-      { href: "/kamianske/zbirka-mebliv", label: "Збірка меблів" },
-    ],
+    services: "Послуги",
+    groups: groups.uk,
+    nav: groups.uk.flatMap((g) => g.items),
   },
   ru: {
     logo: "Муж на час",
     order: "Оставить заявку",
-    nav: [
-      { href: "/kamianske/electryk", label: "Электрик" },
-      { href: "/kamianske/santehnik", label: "Сантехник" },
-      { href: "/kamianske/zbirka-mebliv", label: "Сборка мебели" },
-    ],
+    services: "Услуги",
+    groups: groups.ru,
+    nav: groups.ru.flatMap((g) => g.items),
   },
 };

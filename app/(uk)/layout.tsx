@@ -8,7 +8,7 @@ import OrderForm from "@/components/OrderForm";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://ocheret.dp.ua"),
-  title: "Чоловік на годину в Кам’янському: Лівий берег і Курилівка",
+  title: "Майстер на годину в Кам’янському: Лівий берег і Курилівка",
   description:
     "Дрібний ремонт, електрика, сантехніка та збірка меблів на Лівому березі й Курилівці. Напишіть, що сталося, або зателефонуйте.",
   openGraph: { type: "website", siteName: "Очерет", locale: "uk_UA" },

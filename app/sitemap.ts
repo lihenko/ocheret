@@ -7,6 +7,8 @@ const paths = [
   "/kamianske/electryk",
   "/kamianske/santehnik",
   "/kamianske/zbirka-mebliv",
+  "/kamianske/ukladka-laminatu",
+  "/kamianske/obshyvka-balkonu",
   "/privacy-policy",
   "/terms",
 ];
