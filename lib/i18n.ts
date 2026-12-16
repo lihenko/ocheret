@@ -11,6 +11,7 @@ const groups: Record<Lang, Group[]> = {
     {
       title: "Дрібний ремонт",
       items: [
+        { href: "/kamianske/handyman", label: "Хендімен" },
         { href: "/kamianske/electryk", label: "Електрик" },
         { href: "/kamianske/santehnik", label: "Сантехнік" },
         { href: "/kamianske/zbirka-mebliv", label: "Збірка меблів" },
@@ -23,11 +24,19 @@ const groups: Record<Lang, Group[]> = {
         { href: "/kamianske/obshyvka-balkonu", label: "Обшивка балкону" },
       ],
     },
+    {
+      title: "Метал і 3D-друк",
+      items: [
+        { href: "/kamianske/zvaryuvalni-roboty", label: "Зварювальні роботи" },
+        { href: "/kamianske/remont-shesteren-3d-druk", label: "Шестерні 3D-друком" },
+      ],
+    },
   ],
   ru: [
     {
       title: "Мелкий ремонт",
       items: [
+        { href: "/kamianske/handyman", label: "Хендимен" },
         { href: "/kamianske/electryk", label: "Электрик" },
         { href: "/kamianske/santehnik", label: "Сантехник" },
         { href: "/kamianske/zbirka-mebliv", label: "Сборка мебели" },
@@ -38,6 +47,13 @@ const groups: Record<Lang, Group[]> = {
       items: [
         { href: "/kamianske/ukladka-laminatu", label: "Укладка ламината" },
         { href: "/kamianske/obshyvka-balkonu", label: "Обшивка балкона" },
+      ],
+    },
+    {
+      title: "Металл и 3D-печать",
+      items: [
+        { href: "/kamianske/zvaryuvalni-roboty", label: "Сварочные работы" },
+        { href: "/kamianske/remont-shesteren-3d-druk", label: "Шестерни 3D-печатью" },
       ],
     },
   ],

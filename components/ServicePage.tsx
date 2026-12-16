@@ -7,6 +7,7 @@ import { header, localize, type Lang } from "@/lib/i18n";
 type Props = {
   lang: Lang;
   title: string;
+  intro?: string[];
   lead: string;
   jobsTitle: string;
   jobs: string[];
@@ -16,7 +17,7 @@ type Props = {
   faq: string[][];
 };
 
-export default function ServicePage({ lang, title, lead, jobsTitle, jobs, note, path, problems, faq }: Props) {
+export default function ServicePage({ lang, title, intro, lead, jobsTitle, jobs, note, path, problems, faq }: Props) {
   return (
     <main>
       <section className="bg-reed px-4 py-12 text-paper lg:py-20">
@@ -38,6 +39,13 @@ export default function ServicePage({ lang, title, lead, jobsTitle, jobs, note, 
 
       <section className="bg-white px-4 py-12 text-reed lg:py-20">
         <div className="mx-auto max-w-4xl">
+          {intro && (
+            <div className="mb-10 max-w-3xl space-y-4 text-lg">
+              {intro.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+            </div>
+          )}
           <h2 className="text-3xl font-extrabold">{jobsTitle}</h2>
           <ul className="mt-8 grid gap-4 sm:grid-cols-2">
             {jobs.map((job) => (

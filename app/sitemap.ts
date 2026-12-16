@@ -9,6 +9,9 @@ const paths = [
   "/kamianske/zbirka-mebliv",
   "/kamianske/ukladka-laminatu",
   "/kamianske/obshyvka-balkonu",
+  "/kamianske/handyman",
+  "/kamianske/zvaryuvalni-roboty",
+  "/kamianske/remont-shesteren-3d-druk",
   "/privacy-policy",
   "/terms",
 ];

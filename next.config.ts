@@ -32,7 +32,6 @@ const nextConfig: NextConfig = {
 
       // загальні сторінки старого сайту ведуть на головну
       to("/kamianske", "/"),
-      to("/kamianske/handyman", "/"),
       to("/services", "/"),
       to("/order", "/"),
     ];

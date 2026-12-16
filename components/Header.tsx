@@ -15,6 +15,9 @@ import {
   WrenchIcon,
   WrenchScrewdriverIcon,
   XMarkIcon,
+  HomeIcon,
+  FireIcon,
+  Cog6ToothIcon,
 } from "@heroicons/react/24/outline";
 import { header, localize, type Lang } from "@/lib/i18n";
 
@@ -27,6 +30,9 @@ const icons: Record<string, typeof BoltIcon> = {
   "/kamianske/zbirka-mebliv": WrenchScrewdriverIcon,
   "/kamianske/ukladka-laminatu": Squares2X2Icon,
   "/kamianske/obshyvka-balkonu": HomeModernIcon,
+  "/kamianske/handyman": HomeIcon,
+  "/kamianske/zvaryuvalni-roboty": FireIcon,
+  "/kamianske/remont-shesteren-3d-druk": Cog6ToothIcon,
 };
 
 const focus =
