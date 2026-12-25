@@ -6,12 +6,12 @@ import Steps from "@/components/Steps";
 
 export default function Home() {
   return (
-    <>
+    <main>
       <Hero lang="uk"/>
       <Services lang="uk"/>
       <Steps lang="uk"/>
       <About lang="uk"/>
       <Faq lang="uk"/>
-    </>
+    </main>
   );
 }

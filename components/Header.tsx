@@ -45,7 +45,7 @@ export default function Header({ lang }: { lang: Lang }) {
   const pathname = usePathname();
   const basePath = pathname.replace(/^\/ru(?=\/|$)/, "") || "/";
   const t = header[lang];
-  const orderHref = `${localize("/", lang)}#order`;
+  const orderHref = `#order`;
   const servicesActive = t.nav.some((n) => n.href === basePath);
 
   const closeAll = () => {

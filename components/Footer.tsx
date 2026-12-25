@@ -92,7 +92,7 @@ export default function Footer({ lang }: { lang: Lang }) {
           </p>
 
           <Link
-            href={`${localize("/", lang)}#order`}
+            href={`#order`}
             className="mt-3 inline-flex items-center gap-2 rounded-full bg-straw px-5 py-3 font-bold text-reed transition-colors hover:bg-[#f7d27a]"
           >
             <PencilSquareIcon className="size-5" aria-hidden="true" />

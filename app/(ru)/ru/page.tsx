@@ -7,12 +7,12 @@ import Faq from "@/components/Faq";
 
 export default function Home() {
   return (
-    <>
+    <main>
       <Hero lang="ru"/>
       <Services lang="ru"/>
       <Steps lang="ru"/>
       <About lang="ru"/>
       <Faq lang="ru"/>
-    </>
+    </main>
   );
 }
